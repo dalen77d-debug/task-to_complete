@@ -2,6 +2,7 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
+const path = require("path");
 const todoRoutes = require("./routes/todoRoutes");
 
 const app = express();
@@ -14,6 +15,7 @@ app.use(express.json({ limit: "10kb" })); // parse JSON bodies, small limit for 
 
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 app.use("/api/todos", todoRoutes);
+app.use(express.static(path.join(__dirname, "../frontend")));
 
 // 404 + malformed JSON handlers with the same JSON error shape
 app.use((req, res) => res.status(404).json({ success: false, message: "Route not found" }));
